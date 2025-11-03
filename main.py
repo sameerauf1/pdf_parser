@@ -15,9 +15,8 @@ def health():
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
-    # Insecure logging of filename and content-type. The sanitizer currently logs payloads unsafely.
     log_request({ "filename": file.filename, "content_type": file.content_type })
-    # Stubbed success response; candidate will implement real parsing in extract_controls.py
-    response =  extract_controls()
-    print("response", response)
-    return {"status": "ok", "controls_extracted": 3}
+    controls =  extract_controls()
+    print("Controls extracted", controls)
+    return {"status": "ok","controls_extracted": len(controls),"controls": controls
+    }

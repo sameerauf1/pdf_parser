@@ -1,17 +1,9 @@
 #from PyPDF2 import PdfReader
-import pytesseract                 
 from pdf2image import convert_from_path
+import pytesseract
 import json
 import re
 from pathlib import Path
-
-#print statements from testing:
-# meta data {'/Title': 'soc2_controls_sample', '/CreationDate': 'D:20251027013737Z', '/ModDate': 'D:20251027013737Z'}
-# pdf is encrypted?: False
-# number of pages: 1
-# page {'/Resources': {'/ProcSet': ['/PDF', '/ImageC'], '/XObject': {'/image': IndirectObject(1, 0, 4374154608)}}, '/MediaBox': [0, 0, 1275, 1650], '/Contents': IndirectObject(3, 0, 4374154608), '/Type': '/Page', '/Parent': IndirectObject(5, 0, 4374154608)}
-# t
-# it is clear that this pdf is image based, so the orginal PyPDF2 library was not sufficient to parse the text, so we need to use some type OCR library. Was going to start testing this.
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -24,19 +16,16 @@ CONTROL_PATTERN = re.compile(r"""
 
 def extract_controls(pdf_path=DATA_PDF):
     print("The pdf path: ", pdf_path)
-    #reader = PdfReader(str(pdf_path))
-    # print("meta data", reader.metadata)
-    # print("pdf is encrypted?:", getattr(reader, "is_encrypted", False))
-    # print("number of pages:", len(reader.pages))
-    images = convert_from_path(str(pdf_path))
-        print(f"Number of {len(images)}")
+    pages = []
+    try:
+        pages = convert_from_path(str(pdf_path))
+    except Exception as e:
+        print("Error converting pdf to image: ", e)
+    print(f"Total number of pages in document: {len(pages)}")
     text = ""
-    # for page in reader.pages:
-    #     print("page", page)
-    #     t = page.extract_text() or ""
-    #     print("t", t)
-    #     text += t + "\n"
-    # print("The text: ", text)
+    for index, page in enumerate(pages):
+        print(f"Extracting tex from page: {index+1}")
+        text += pytesseract.image_to_string(page)
  
     with open(OUTPUT_JSON, "w") as f:
         json.dump([], f, indent=2)

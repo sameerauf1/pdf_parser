@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "control_id": "CC1.1",
+    "text": "The entity demonstrates a commitment to integrity and ethical values."
+  },
+  {
+    "control_id": "CC2.2",
+    "text": "The board of directors exercises oversight responsibility."
+  },
+  {
+    "control_id": "CC3.1",
+    "text": "Management establishes structure, authority, and responsibility."
+  }
+]
